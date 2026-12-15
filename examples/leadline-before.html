@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- BEFORE: what a model typically produces for "landing page for Leadline, a background-job queue monitor".
+     Kept as the scanner's slop fixture. Every tell here is intentional. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leadline - AI-Powered Queue Monitoring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .glow { box-shadow: 0 0 40px rgba(139, 92, 246, 0.35); }
+    .card { transition: all 0.3s ease; }
+    .card:hover { transform: translateY(-4px) scale(1.02); }
+  </style>
+</head>
+<body class="bg-slate-950 text-white">
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/5 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-bold text-xl">🚀 Leadline</div>
+      <div class="hidden md:flex gap-8 text-sm text-slate-300"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <a href="#" class="bg-gradient-to-r from-indigo-500 to-purple-600 px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition-all">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="relative pt-40 pb-24 text-center overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-purple-600/30 rounded-full blur-3xl"></div>
+    <div class="relative max-w-4xl mx-auto px-6">
+      <span class="inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm bg-white/10 border border-white/20 text-purple-300">✨ New: AI-powered anomaly detection</span>
+      <h1 class="mt-8 text-5xl md:text-7xl font-extrabold tracking-tight text-center">Supercharge Your <span class="gradient-text">Background Jobs</span></h1>
+      <p class="mt-6 text-xl text-slate-400 text-center max-w-2xl mx-auto">Unlock seamless visibility into your queues. Leadline empowers modern teams to monitor, optimize, and scale their workers effortlessly with cutting-edge AI insights.</p>
+      <div class="mt-10 flex justify-center gap-4">
+        <a href="#" class="bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-4 rounded-xl font-semibold glow hover:scale-105 transition-all">Get Started for Free</a>
+        <a href="#" class="px-8 py-4 rounded-xl font-semibold border border-white/20 hover:bg-white/10 transition-all">Watch Demo →</a>
+      </div>
+      <p class="mt-4 text-sm text-slate-500">No credit card required</p>
+      <div class="mt-16 rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl glow"><div class="rounded-xl bg-slate-900 h-80 flex items-center justify-center text-slate-600">Dashboard screenshot</div></div>
+    </div>
+  </section>
+
+  <section class="py-12 border-y border-white/10">
+    <p class="text-center text-sm text-slate-500 uppercase tracking-widest">Trusted by 10,000+ developers at</p>
+    <div class="mt-6 flex justify-center gap-12 text-slate-500 font-bold text-xl grayscale"><span>Acme Corp</span><span>Globex</span><span>Initech</span><span>TechCorp</span></div>
+  </section>
+
+  <section id="features" class="py-24 max-w-7xl mx-auto px-6">
+    <p class="text-center text-sm font-semibold text-indigo-400 uppercase tracking-wider">Features</p>
+    <h2 class="mt-2 text-4xl font-bold text-center">Everything you need to <span class="gradient-text">scale with confidence</span></h2>
+    <p class="mt-4 text-center text-slate-400 max-w-2xl mx-auto">It's not just another monitoring tool — it's your all-in-one command center for background jobs.</p>
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">⚡</div><h3 class="mt-4 text-xl font-semibold">Lightning-Fast Alerts</h3><p class="mt-2 text-slate-400">Get notified in seconds when queues back up, so you can stay ahead of the curve.</p></div>
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">🧠</div><h3 class="mt-4 text-xl font-semibold">AI-Powered Insights</h3><p class="mt-2 text-slate-400">Leverage machine learning to predict bottlenecks before they happen.</p></div>
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">🔒</div><h3 class="mt-4 text-xl font-semibold">Enterprise-Grade Security</h3><p class="mt-2 text-slate-400">Robust, world-class security gives you peace of mind at scale.</p></div>
+    </div>
+    <div class="mt-8 grid md:grid-cols-3 gap-8">
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">📊</div><h3 class="mt-4 text-xl font-semibold">Beautiful Dashboards</h3><p class="mt-2 text-slate-400">Beautifully designed charts that make complex data simple.</p></div>
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">🔌</div><h3 class="mt-4 text-xl font-semibold">Seamless Integrations</h3><p class="mt-2 text-slate-400">Works with Sidekiq, Celery, BullMQ and more.</p></div>
+      <div class="card rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-4xl">🎯</div><h3 class="mt-4 text-xl font-semibold">Effortless Setup</h3><p class="mt-2 text-slate-400">Get up and running in seconds with zero configuration.</p></div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-white/5">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+      <div><div class="text-5xl font-extrabold gradient-text">99.9%</div><p class="mt-2 text-slate-400">Uptime SLA</p></div>
+      <div><div class="text-5xl font-extrabold gradient-text">10x</div><p class="mt-2 text-slate-400">Faster debugging</p></div>
+      <div><div class="text-5xl font-extrabold gradient-text">50M+</div><p class="mt-2 text-slate-400">Jobs monitored daily</p></div>
+    </div>
+  </section>
+
+  <section class="py-24 max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center">Loved by developers worldwide</h2>
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-yellow-400">★★★★★</div><p class="mt-4 text-slate-300">"Leadline is a game-changer. We cut our incident response time in half!"</p><p class="mt-6 font-semibold">Sarah Chen</p><p class="text-sm text-slate-500">CTO at TechCorp</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-yellow-400">★★★★★</div><p class="mt-4 text-slate-300">"Finally, a tool that just works. The AI insights are incredible."</p><p class="mt-6 font-semibold">Marcus Johnson</p><p class="text-sm text-slate-500">Lead Engineer at Globex</p></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-8 shadow-lg"><div class="text-yellow-400">★★★★★</div><p class="mt-4 text-slate-300">"We can't imagine going back. Leadline transformed the way we work."</p><p class="mt-6 font-semibold">Priya Patel</p><p class="text-sm text-slate-500">VP Engineering at Acme</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-24 max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center">Simple, transparent pricing</h2>
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-8"><h3 class="font-semibold">Starter</h3><p class="mt-4 text-4xl font-bold">$0</p><ul class="mt-6 space-y-2 text-slate-400"><li>✓ 3 queues</li><li>✓ Email alerts</li></ul></div>
+      <div class="rounded-2xl bg-gradient-to-b from-indigo-500/20 to-purple-500/20 border border-purple-500 p-8 glow"><span class="rounded-full px-3 py-1 text-xs bg-purple-500">Most Popular</span><h3 class="mt-4 font-semibold">Pro</h3><p class="mt-4 text-4xl font-bold">$29</p><ul class="mt-6 space-y-2 text-slate-400"><li>✓ Unlimited queues</li><li>✓ AI insights</li></ul></div>
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-8"><h3 class="font-semibold">Enterprise</h3><p class="mt-4 text-4xl font-bold">Custom</p><ul class="mt-6 space-y-2 text-slate-400"><li>✓ SSO</li><li>✓ Dedicated support</li></ul></div>
+    </div>
+  </section>
+
+  <section class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 py-16 shadow-2xl">
+      <h2 class="text-4xl font-bold">Ready to get started?</h2>
+      <p class="mt-4 text-indigo-100">Join thousands of teams who have revolutionized their workflow with Leadline.</p>
+      <a href="#" class="mt-8 inline-block bg-white text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:scale-105 transition-all">Start Your Free Trial</a>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-white/10 text-center text-slate-500 text-sm">© 2026 Leadline. All rights reserved. Made with 💜</footer>
+</body>
+</html>

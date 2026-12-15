@@ -1,0 +1,233 @@
+[
+  {
+    "id": "newsprint",
+    "name": "Newsprint",
+    "display": "Newsreader",
+    "text": "Newsreader",
+    "ui": "Archivo",
+    "google": ["Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800", "Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900"],
+    "character": "Journalistic authority. Newsreader's optical sizes let one family do 11px captions and 140px headlines; Archivo's width axis does condensed kickers and wide labels.",
+    "moves": ["font-variation-settings: 'opsz' 72 on headlines", "Archivo at wdth 62 for datelines", "true italics for deks and pull quotes"]
+  },
+  {
+    "id": "swiss",
+    "name": "Swiss grotesk",
+    "display": "Schibsted Grotesk",
+    "text": "Schibsted Grotesk",
+    "mono": "JetBrains Mono",
+    "google": ["Schibsted+Grotesk:ital,wght@0,400..900;1,400..900", "JetBrains+Mono:wght@400;600"],
+    "character": "One neutral grotesk carried by scale contrast alone. The drama comes from size jumps (12px next to 160px), not from font variety.",
+    "moves": ["letter-spacing: -0.04em at display sizes", "900 weight headlines against 400 body", "tabular numerals for every figure"]
+  },
+  {
+    "id": "didone-fashion",
+    "name": "Didone & geometric",
+    "display": "Bodoni Moda",
+    "text": "Jost",
+    "google": ["Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900", "Jost:ital,wght@0,300..700;1,300..700"],
+    "character": "Fashion-magazine contrast: hairline Didone serifs over a Futura-like geometric sans. Elegant, cold, expensive.",
+    "moves": ["Bodoni at opsz 96 and huge sizes only, since hairlines vanish when small", "Jost at 300 for body", "italic Bodoni for single words, never whole sentences"]
+  },
+  {
+    "id": "brutal",
+    "name": "Brutal width extremes",
+    "display": "Archivo",
+    "text": "IBM Plex Mono",
+    "google": ["Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900", "IBM+Plex+Mono:ital,wght@0,400;0,600;1,400"],
+    "character": "Archivo pushed to its width extremes (62 condensed / 125 expanded, weight 900) against plain monospace body. Loud, honest, structural.",
+    "moves": ["alternate wdth 62 and wdth 125 in the same headline", "animate wdth on hover", "mono body at 14-15px with generous line-height"]
+  },
+  {
+    "id": "soft-serif",
+    "name": "Soft serif",
+    "display": "Fraunces",
+    "text": "Commissioner",
+    "google": ["Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1", "Commissioner:wght@100..900"],
+    "character": "Warm, bouncy 'Old Style soft' display serif with SOFT and WONK axes. Friendly without being childish. CAUTION: Fraunces on cream with a rust accent is now a cliché. Use a real colour field instead.",
+    "moves": ["'SOFT' 100, 'WONK' 1 on display", "opsz 144 at hero sizes", "animate SOFT from 0 to 100 on hover"]
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal / LED",
+    "display": "Handjet",
+    "text": "Martian Mono",
+    "google": ["Handjet:wght@100..900", "Martian+Mono:wdth,wght@75..112.5,100..800"],
+    "character": "Handjet is a variable dot-matrix/LED face, and Martian Mono's width axis gives condensed and wide monospace. Machine-native without falling into the green-on-black hacker cliché.",
+    "moves": ["Handjet at 900 for display readouts", "Martian Mono wdth 75 for dense tables", "ch-unit layout so everything aligns to the character grid"]
+  },
+  {
+    "id": "wide-optimist",
+    "name": "Wide optimist",
+    "display": "Unbounded",
+    "text": "Onest",
+    "google": ["Unbounded:wght@200..900", "Onest:wght@100..900"],
+    "character": "Ultra-wide rounded display with a clean, slightly humanist text face. Tech-optimist, Y2K, sport.",
+    "moves": ["Unbounded at 800-900, uppercase, tight leading 0.9", "set only 2-4 words per line", "Onest 400 body at 17px"]
+  },
+  {
+    "id": "editorial-modern",
+    "name": "Editorial modern",
+    "display": "Instrument Serif",
+    "text": "Instrument Sans",
+    "google": ["Instrument+Serif:ital@0;1", "Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700"],
+    "character": "Condensed, sharp editorial serif with a matching sans. CAUTION: 'Instrument Serif italic word inside a sans headline' has become a 2025 AI tell. Use the serif for whole headlines or not at all.",
+    "moves": ["serif at 120px+ with -0.02em tracking", "Instrument Sans wdth 75 for captions", "set whole headlines in the serif, not one italic word"]
+  },
+  {
+    "id": "literary",
+    "name": "Literary",
+    "display": "Literata",
+    "text": "Literata",
+    "ui": "Source Sans 3",
+    "google": ["Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900", "Source+Sans+3:ital,wght@0,200..900;1,200..900"],
+    "character": "A book face designed for long reading, with optical sizes from caption to display. For writing-first sites, essays and publishers.",
+    "moves": ["opsz 72 at weight 300 for elegant large display", "old-style numerals in body (font-variant-numeric: oldstyle-nums)", "small caps for names and acronyms"]
+  },
+  {
+    "id": "poster-condensed",
+    "name": "Poster condensed",
+    "display": "Big Shoulders",
+    "text": "Barlow",
+    "google": ["Big+Shoulders:opsz,wght@10..72,100..900", "Barlow:ital,wght@0,400;0,600;1,400"],
+    "character": "Chicago-industrial condensed display (stencil-adjacent, civic) plus a highway-signage text face. Sport, transit, events, manufacturing.",
+    "moves": ["Big Shoulders 900 at 20vw+, uppercase, line-height 0.82", "stack type to fill the full viewport width", "Barlow 600 for labels"]
+  },
+  {
+    "id": "geometric-bauhaus",
+    "name": "Geometric",
+    "display": "League Spartan",
+    "text": "Jost",
+    "google": ["League+Spartan:wght@100..900", "Jost:ital,wght@0,300..700;1,300..700"],
+    "character": "Constructed geometric letterforms in the Bauhaus / Futura lineage. Pairs with primary shapes and diagonal compositions.",
+    "moves": ["rotate display type 90deg as a structural element", "League Spartan 900 with letter-spacing -0.05em", "pair with circles, squares, triangles as layout objects"]
+  },
+  {
+    "id": "club",
+    "name": "Club / rave",
+    "display": "Syncopate",
+    "text": "Azeret Mono",
+    "google": ["Syncopate:wght@400;700", "Azeret+Mono:ital,wght@0,100..900;1,100..900"],
+    "character": "Wide all-caps techno display with a precise variable mono. Flyers, labels, music, nightlife.",
+    "moves": ["Syncopate 700 at small sizes with wide spacing as a logo device", "Azeret Mono 200 for large thin numerals", "set lineups and times as tight data tables"]
+  },
+  {
+    "id": "old-style",
+    "name": "Old style",
+    "display": "EB Garamond",
+    "text": "EB Garamond",
+    "google": ["EB+Garamond:ital,wght@0,400..800;1,400..800"],
+    "character": "Renaissance book typography: small caps, old-style numerals, swash italics, ornaments. Scholarly, historical, literary.",
+    "moves": ["font-variant: small-caps for headings", "font-feature-settings: 'onum', 'dlig'", "fleurons (❦ ⁂) as section breaks, centred page-style margins"]
+  },
+  {
+    "id": "archival",
+    "name": "Archival system",
+    "display": "IBM Plex Serif",
+    "text": "IBM Plex Sans Condensed",
+    "mono": "IBM Plex Mono",
+    "google": ["IBM+Plex+Serif:ital,wght@0,400;0,600;1,400", "IBM+Plex+Sans+Condensed:wght@400;600", "IBM+Plex+Mono:wght@400;600"],
+    "character": "A full superfamily for catalogues, archives, documentation, museums and specification sheets. Clerical precision.",
+    "moves": ["accession-number style metadata in mono", "condensed sans for dense captions", "serif for titles of objects"]
+  },
+  {
+    "id": "workwear",
+    "name": "Workwear",
+    "display": "Zilla Slab",
+    "text": "Overpass",
+    "google": ["Zilla+Slab:ital,wght@0,400;0,700;1,400", "Overpass:ital,wght@0,100..900;1,100..900"],
+    "character": "Sturdy slab serif with Overpass, which is derived from the US highway signage typeface. Tools, outdoors, trades, infrastructure.",
+    "moves": ["Overpass 800 uppercase for signage-like labels", "Zilla Slab 700 headlines", "stencil-like spacing on part numbers"]
+  },
+  {
+    "id": "seventies",
+    "name": "Seventies soft-heavy",
+    "display": "Caprasimo",
+    "text": "Recursive",
+    "google": ["Caprasimo", "Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1"],
+    "character": "Fat, round, Cooper-adjacent display with Recursive, whose CASL axis turns it from linear to brush-casual. Food, music, retro, community.",
+    "moves": ["Caprasimo at 10vw+, tight leading", "Recursive with 'CASL' 1 for friendly body", "type on SVG wave paths (textPath)"]
+  },
+  {
+    "id": "japanese",
+    "name": "Mincho & gothic",
+    "display": "Shippori Mincho",
+    "text": "Zen Kaku Gothic New",
+    "google": ["Shippori+Mincho:wght@400;600;800", "Zen+Kaku+Gothic+New:wght@400;700"],
+    "character": "Japanese mincho serif and gothic sans with good Latin. Supports writing-mode: vertical-rl. Quiet, precise, spacious.",
+    "moves": ["vertical-rl writing mode for section labels", "generous letter-spacing (0.08em) on small Latin text", "one hanko-style seal mark in the accent colour"]
+  },
+  {
+    "id": "instrument",
+    "name": "Instrument",
+    "display": "Geist",
+    "text": "Geist",
+    "mono": "Geist Mono",
+    "google": ["Geist:wght@100..900", "Geist+Mono:wght@100..900"],
+    "character": "Precise, engineered grotesk with a matching mono. For data, tools and instruments. The risk is generic SaaS: you must bring the instrument metaphor (scales, readouts, ticks) or it is just another dev-tool page.",
+    "moves": ["Geist Mono 200 for huge readout numerals", "tabular-nums everywhere", "tick marks and scales drawn in 1px lines"]
+  },
+  {
+    "id": "elastic",
+    "name": "Elastic variable",
+    "display": "Anybody",
+    "text": "Red Hat Mono",
+    "google": ["Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900", "Red+Hat+Mono:ital,wght@0,300..700;1,300..700"],
+    "character": "Anybody's width axis runs 50-150 for kinetic type that squeezes and stretches with cursor or scroll. Playful, experimental, music, art.",
+    "moves": ["map wdth to cursor x or scroll progress", "fit a word to the full container width with wdth", "stagger per-letter wdth for a wave"]
+  },
+  {
+    "id": "zine",
+    "name": "Zine",
+    "display": "Bowlby One",
+    "text": "Courier Prime",
+    "google": ["Bowlby+One", "Courier+Prime:ital,wght@0,400;0,700;1,400"],
+    "character": "Heavy cut-out poster headlines over typewriter text. DIY, punk, activist, community, small press.",
+    "moves": ["headlines as rotated 'cut-out' blocks with background fills", "typewriter body with underlines, not bold", "mix in hand-drawn SVG arrows"]
+  },
+  {
+    "id": "deco",
+    "name": "Deco",
+    "display": "Limelight",
+    "text": "Josefin Sans",
+    "google": ["Limelight", "Josefin+Sans:ital,wght@0,100..700;1,100..700"],
+    "character": "Art-deco display with a geometric, vintage sans. Hospitality, theatre, cocktails, events, architecture.",
+    "moves": ["symmetrical, centred compositions (deco is symmetric, so here centring is a choice)", "stepped ornamental rules", "Josefin Sans 300 uppercase widely spaced"]
+  },
+  {
+    "id": "pixel",
+    "name": "Pixel desktop",
+    "display": "Silkscreen",
+    "text": "Pixelify Sans",
+    "mono": "JetBrains Mono",
+    "google": ["Silkscreen:wght@400;700", "Pixelify+Sans:wght@400..700", "JetBrains+Mono:wght@400"],
+    "character": "Bitmap faces for retro-computing and desktop-metaphor sites. Use at integer multiples of their pixel grid and set image-rendering: pixelated on art.",
+    "moves": ["sizes at multiples of 8px", "disable font smoothing for crispness (-webkit-font-smoothing: none)", "1-bit dither patterns as fills"]
+  },
+  {
+    "id": "fontshare-clash",
+    "name": "Clash & Switzer (Fontshare)",
+    "display": "Clash Display",
+    "text": "Switzer",
+    "fontshare": "https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=switzer@400,500,600&display=swap",
+    "character": "Free (ITF Free Font License) sharp, contemporary display grotesk with a neutral Swiss text face. Studios, agencies, culture.",
+    "moves": ["Clash Display 600 at very large sizes with -0.03em tracking", "Switzer 400 body", "mix weights inside one headline"]
+  },
+  {
+    "id": "fontshare-zodiak",
+    "name": "Zodiak & General Sans (Fontshare)",
+    "display": "Zodiak",
+    "text": "General Sans",
+    "fontshare": "https://api.fontshare.com/v2/css?f[]=zodiak@400,700&f[]=general-sans@400,500,600&display=swap",
+    "character": "A high-contrast display serif with real personality over a geometric-grotesk hybrid. Free from Fontshare.",
+    "moves": ["Zodiak 700 at display sizes", "General Sans 500 for UI", "serif numerals as big graphic elements"]
+  },
+  {
+    "id": "velvetyne",
+    "name": "Velvetyne experimental (self-host)",
+    "display": "Basteleur / Ouroboros / Karrik / Terminal Grotesque",
+    "text": "Any neutral sans from this list",
+    "selfHost": "https://velvetyne.fr (all OFL, free). Download, then @font-face with woff2 files.",
+    "character": "Libre experimental type from the Velvetyne foundry. For art, music and culture sites that need a face no one has seen in an AI demo. Uncut.wtf, Collletttivo and usemodify.com are similar free sources.",
+    "moves": ["one experimental face for display only", "pair it with a dead-neutral text face so it does not fight", "set it big enough that its oddities read as intent"]
+  }
+]

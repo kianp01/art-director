@@ -1,0 +1,24 @@
+{
+  "name": "art-director",
+  "version": "1.0.0",
+  "description": "A design brain for AI models: art direction, verified type and colour libraries, technique recipes, a slop scanner and an MCP server, so AI-built websites stop looking AI-built.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "art-director-mcp": "mcp/server.mjs",
+    "slop-scan": "scripts/slop-scan.mjs",
+    "art-roll": "scripts/roll.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node tests/run.mjs",
+    "scan": "node scripts/slop-scan.mjs",
+    "roll": "node scripts/roll.mjs",
+    "mcp": "node mcp/server.mjs",
+    "site": "node site/build.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "files": ["SKILL.md", "PROMPT.md", "references", "library", "assets", "scripts", "mcp", "integrations", "examples"],
+  "keywords": ["design", "ai", "web-design", "mcp", "claude", "skill", "art-direction", "typography", "anti-slop"]
+}

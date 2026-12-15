@@ -1,0 +1,18 @@
+[
+  { "id": "poster-type", "name": "Type as image", "desc": "The headline IS the hero: set at 14-25vw, line-height 0.85, bleeding off one edge. No hero image, no mockup. Supporting text is tiny and placed in a corner of the grid." },
+  { "id": "editorial-spread", "name": "Editorial spread", "desc": "Asymmetric 12-column spread: a large image on 7 columns, a text column on 4 offset by 1, drop cap, caption with figure number, running head and folio." },
+  { "id": "index-list", "name": "Index list", "desc": "Replace the card grid with a typographic list or table: one row per item (name, year, category, tags) at large size, with an image that follows the cursor on row hover." },
+  { "id": "split-sticky", "name": "Split sticky", "desc": "Two columns of unequal width: one stays pinned (title, image or chapter nav) while the other scrolls. The pinned side changes state as sections pass." },
+  { "id": "broken-grid", "name": "Broken grid collage", "desc": "Elements overlap across grid lines at different z-levels, some rotated, some cropped by the viewport. A strict underlying grid makes the breaks look intentional." },
+  { "id": "specimen", "name": "Specimen / plate", "desc": "One large object (product, drawing, diagram) centred or offset, with labelled leader-line callouts, a figure number and a narrow notes column." },
+  { "id": "document", "name": "The page is a document", "desc": "The whole page is styled as a real artefact from the subject's world (receipt, ticket, manual, chart, menu, form, label), with its conventions used as the layout system." },
+  { "id": "horizontal-reel", "name": "Horizontal reel", "desc": "A pinned section where vertical scroll drives horizontal travel through a strip of panels (sticky container + scroll-driven translate). Use once per page, max." },
+  { "id": "product-as-hero", "name": "Live product as hero", "desc": "The real, working product UI (or an interactive slice of it) is the first screen. No fake screenshot in a browser frame." },
+  { "id": "kinetic-bands", "name": "Kinetic bands", "desc": "Full-width horizontal bands of type stacked vertically, alternating colours and marquee directions; each band is a section." },
+  { "id": "scrollytelling", "name": "Scrollytelling", "desc": "A sticky graphic with text steps scrolling past it; each step changes the graphic's state. For explanations and data stories." },
+  { "id": "swiss-grid", "name": "Swiss modular grid", "desc": "A visible modular grid (columns AND rows). Content placed in fields with large voids; flush-left ragged-right; numbers and rules as structure." },
+  { "id": "newspaper", "name": "Front page", "desc": "Masthead, dateline, multi-column body with column rules, headline hierarchy (banner, deck, kicker), boxed sidebars, jumps." },
+  { "id": "spatial-canvas", "name": "Spatial canvas", "desc": "Content laid out on a pannable or zoomable 2D plane (map, desk, wall, sky); sections are places you travel to. Provide a linear fallback list." },
+  { "id": "one-object", "name": "One-screen object", "desc": "A single screen holding one interactive object (instrument, toy, device, card) that you play with. Everything else is behind it or in a drawer." },
+  { "id": "cover-and-chapters", "name": "Cover and chapters", "desc": "A book or magazine structure: a full-screen cover, a contents list that is also the navigation, chapters with distinct openers." }
+]
