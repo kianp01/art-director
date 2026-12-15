@@ -129,4 +129,5 @@ npm test
 
 - **Fonts:** the Google Fonts faces are under the OFL; the Fontshare faces are under the ITF Free Font License. The Velvetyne faces are OFL and self-hosted.
 - **Touchstones** (designers, publications, movements) are references for *understanding* a direction. The rules ask for work in a genre, not copies of anyone's work.
+- **The site** deploys to Vercel from `site/` on every push to `main` (see `vercel.json`). There is no build step on Vercel: run `npm run site` locally and commit the result.
 - **Honesty rules are built in:** no invented testimonials, logos, reviews or statistics, and sample content is marked once.
