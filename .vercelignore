@@ -1,0 +1,4 @@
+# Vercel only needs the built site; site/ is committed, so there is no build step.
+/*
+!site
+!vercel.json

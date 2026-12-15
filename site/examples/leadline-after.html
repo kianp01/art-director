@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- slop-scan-ignore-file: copied from examples/ by site/build.mjs -->
+<!--
+  AFTER: the same product, art-directed with this toolkit.
+
+  CONCEPT:    The page is a hydrographic chart of your job queues, because "queue depth" is the
+              number that matters, and a leadline is how sailors took depth soundings.
+  DIRECTION:  Cartographic (touchstones: Admiralty and NOAA charts, INT 1 chart symbols)
+  TYPE:       Newsreader italic (hydrographic labels are italic) / Archivo condensed (land labels) / JetBrains Mono
+  COLOR:      Nautical chart: white deep water, #D3E9F4 shallows, #F1E4BE land, ink #121417,
+              magenta #B8146F ONLY for hazards and the one primary action
+  LAYOUT:     The page is a document: graduated chart frame, title cartouche, legend, chart margin as footer
+  SIGNATURE:  Take a sounding: hover, drag or arrow-key across the profile to drop the lead
+  MOTION:     Fluid. The one choreographed moment: the lead drops to the deepest sounding on load
+  VOICE:      dry, exact, nautical (not punny, not salesy). "Soundings for your background jobs."
+  REFUSE:     centred hero, feature cards, testimonials
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadline: soundings for your background jobs</title>
+<meta name="description" content="Leadline samples the depth of every Sidekiq, Celery and BullMQ queue every ten seconds, charts it, and pages you when a queue gets deeper than your workers can drain.">
+<meta property="og:title" content="Leadline: soundings for your background jobs">
+<meta property="og:description" content="Queue depth, charted like a hydrographer would.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2v14' stroke='%23121417' stroke-width='2'/%3E%3Cpath d='M10 16h12l-2.5 14h-7z' fill='%23B8146F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0B1720);
+  --wash:light-dark(#D3E9F4,#13344A);
+  --land:light-dark(#F1E4BE,#2A2618);
+  --ink:light-dark(#121417,#DCE3E8);
+  --muted:light-dark(#4F5B66,#9AABB8);
+  --line:light-dark(#86B3CC,#3F6E8A);
+  --accent:light-dark(#B8146F,#F25AA3);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+  --gutter:max(16px,4vw);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;min-width:0}
+html{scroll-padding-top:80px;hanging-punctuation:first last}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1rem,.95rem + .24vw,1.125rem)/1.55 var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.2em;transition:text-decoration-thickness .15s var(--ease)}
+a:hover{text-decoration-thickness:.16em}
+h1,h2,h3{font-family:var(--serif);font-style:italic;font-weight:400;text-wrap:balance;font-optical-sizing:auto}
+p{text-wrap:pretty}
+.band{padding-inline:var(--gutter)}
+.wrap{max-width:1320px;margin-inline:auto}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.05em;font-weight:600}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:14px;border-bottom:1px solid var(--ink)}
+.mark{font:800 1.35rem/1 var(--sans);font-stretch:72%;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark svg{width:14px;height:26px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-inline-end:auto;font-weight:500}
+.top nav a{text-decoration:none;padding-block:10px}
+.top nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--accent);color:#fff;font:600 1rem/1 var(--sans);text-decoration:none;border:1px solid var(--accent);transition:background .15s var(--ease),color .15s var(--ease)}
+.btn:hover{background:var(--bg);color:var(--accent)}
+.btn.quiet{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.quiet:hover{background:var(--ink);color:var(--bg)}
+
+/* chart frame with graduated neatline */
+.hero{padding-block:clamp(16px,2.4vw,32px)}
+.frame{position:relative;padding:clamp(18px,2.6vw,36px);border:1px solid var(--ink)}
+.frame::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,var(--ink) 0 32px,transparent 32px 64px) top/100% 5px no-repeat,
+    repeating-linear-gradient(90deg,var(--ink) 0 32px,transparent 32px 64px) bottom/100% 5px no-repeat,
+    repeating-linear-gradient(180deg,var(--ink) 0 32px,transparent 32px 64px) left/5px 100% no-repeat,
+    repeating-linear-gradient(180deg,var(--ink) 0 32px,transparent 32px 64px) right/5px 100% no-repeat}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--ink);pointer-events:none}
+.head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.kicker{color:var(--muted);font-size:.95rem}
+h1{font-size:clamp(2.6rem,1rem + 5.2vw,6.25rem);line-height:.95;letter-spacing:-.02em;margin-block:.18em .28em;font-variation-settings:"opsz" 72}
+.dek{max-width:58ch;font-size:clamp(1.05rem,.98rem + .3vw,1.25rem)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+
+/* instrument: queue picker + readout */
+.queues{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%}
+.queues button{font:500 .9rem/1 var(--mono);background:transparent;border:0;border-inline-end:1px solid var(--ink);min-height:44px;padding:0 16px;cursor:pointer;transition:background .15s var(--ease)}
+.queues button:last-child{border-inline-end:0}
+.queues button:hover{background:var(--wash)}
+.queues button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ink);border-top:0}
+.readout div{padding:10px 14px;border-top:1px solid var(--ink)}
+.readout div:nth-child(odd){border-inline-end:1px solid var(--ink)}
+.readout dt{color:var(--muted);font-size:.85rem}
+.readout dd{font:600 clamp(1.15rem,1rem + .6vw,1.5rem)/1.2 var(--sans);font-stretch:85%;font-variant-numeric:tabular-nums}
+.readout .wide{grid-column:1/-1;border-inline-end:0!important}
+.readout .over{color:var(--accent)}
+
+/* the profile chart */
+.profile{margin-top:clamp(20px,2.4vw,32px)}
+#chart-svg{display:block;width:100%;height:clamp(280px,44vh,460px);touch-action:pan-y;cursor:crosshair;outline-offset:6px}
+.profile figcaption{margin-top:10px;color:var(--muted);font-size:.875rem}
+.shoal{fill:var(--wash)}
+.shoal2{fill:color-mix(in oklch,var(--wash) 45%,var(--bg))}
+.iso{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.depth-label{font:italic 13px var(--serif);fill:var(--muted)}
+.surface{stroke:var(--ink);stroke-width:1.5}
+.tick{stroke:var(--ink);stroke-width:1}
+.time-label{font:500 11px var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}
+.bed{fill:var(--land)}
+.hatch{stroke:color-mix(in oklch,var(--ink) 20%,var(--land));stroke-width:1}
+.bed-line{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.sounding{font:italic 12px var(--serif);fill:var(--ink)}
+.danger{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:9 5}
+.danger-label{font:italic 14px var(--serif);fill:var(--accent);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
+.buoy{fill:var(--accent)}
+.mooring{stroke:var(--accent);stroke-width:1;stroke-dasharray:2 3}
+.lead-line{stroke:var(--ink);stroke-width:1.25}
+.weight{fill:var(--ink)}
+.lead.drop .lead-line{transition:stroke-dasharray 1.1s cubic-bezier(.22,1,.36,1)}
+.lead.drop .weight{transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.lead .x{transition:transform .12s var(--ease)}
+
+/* legend */
+.legend{padding-block:clamp(56px,8vw,120px);border-top:1px solid var(--ink)}
+.legend .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px clamp(32px,5vw,80px)}
+.legend h2,.dirs h2,.tariff h2{font-size:clamp(2.4rem,1.4rem + 4vw,5rem);line-height:.95;letter-spacing:-.02em}
+.legend-intro p{margin-top:16px;max-width:36ch;color:var(--muted)}
+.key{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.key li{display:grid;grid-template-columns:96px minmax(0,13ch) minmax(0,1fr);gap:8px 24px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.key svg{width:96px;height:56px;background:var(--wash)}
+.key b{font:italic 400 1.35rem/1.1 var(--serif)}
+.key p{max-width:60ch}
+.sym{fill:none;stroke:var(--ink);stroke-width:1.5}
+.sym-a{fill:none;stroke:var(--accent);stroke-width:1.75}
+.sym-fill{fill:var(--accent);stroke:none}
+.sym-t{font:italic 15px var(--serif);fill:var(--ink);stroke:none}
+
+/* sailing directions */
+.dirs{padding-block:clamp(56px,8vw,120px);background:var(--wash)}
+.dirs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.dirs .side{position:sticky;top:24px}
+.dirs .side p{margin-top:16px;max-width:34ch}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:4px 16px;padding-block:22px;border-top:1px solid var(--ink)}
+.steps li::before{content:counter(s);font:italic 300 2.8rem/1 var(--serif);grid-row:span 3}
+.steps h3{font-size:1.6rem;line-height:1.1}
+.steps p{max-width:56ch}
+.code{position:relative;margin-top:12px;background:var(--land);border:1px solid var(--ink)}
+.code pre{overflow-x:auto;padding:16px 88px 16px 18px;font:400 .9rem/1.6 var(--mono)}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;font:500 .8rem var(--sans);background:var(--bg);border:1px solid var(--ink);cursor:pointer}
+.code button:hover{background:var(--ink);color:var(--bg)}
+.c{color:var(--muted)}
+
+/* tariff */
+.tariff{padding-block:clamp(56px,8vw,120px)}
+.tariff .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px clamp(32px,5vw,80px)}
+.tariff table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tariff th,.tariff td{padding:14px 12px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--line)}
+.tariff thead th{font-weight:600;font-size:.9rem;color:var(--muted);border-bottom:1px solid var(--ink)}
+.tariff tbody th{font:italic 400 1.6rem/1.1 var(--serif)}
+.tariff .price{text-align:right;padding-right:0;font-weight:700;font-size:1.25rem}
+.tariff .note{margin-top:12px;color:var(--muted);font-size:.875rem}
+.tariff .ctas{margin-top:28px}
+
+/* footer: the chart margin */
+.margin{padding-block:40px 56px;border-top:1px solid var(--ink);font-size:.95rem}
+.margin .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.scale{max-width:420px}
+.scale .bar{height:8px;border:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 25%,transparent 25% 50%)}
+.scale .labels{display:flex;justify-content:space-between;margin-top:6px;font:italic 13px var(--serif);color:var(--muted)}
+.margin p+p{margin-top:8px}
+.margin .fine{color:var(--muted)}
+.margin nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.margin nav a{padding-block:10px}
+
+@media (max-width:860px){
+  .head,.legend .wrap,.dirs .wrap,.tariff .wrap,.margin .wrap{grid-template-columns:minmax(0,1fr)}
+  .dirs .side{position:static}
+  .key li{grid-template-columns:72px minmax(0,1fr)}
+  .key svg{width:72px;height:44px}
+  .key p{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .tariff thead{display:none}
+  .tariff tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:12px;border-bottom:1px solid var(--line)}
+  .tariff th,.tariff td{border:0;padding:2px 0}
+  .tariff td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  .tariff td[data-l]{grid-column:1/-1}
+  .tariff .price{grid-row:1;grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){
+  .lead.drop .lead-line,.lead.drop .weight,.lead .x{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top band">
+  <a class="mark" href="#chart" aria-label="Leadline home">
+    <svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7 0v12" stroke="currentColor" stroke-width="1.5"/><path d="M1 12h12l-2 13H3z" fill="var(--accent)"/></svg>
+    Leadline
+  </a>
+  <nav aria-label="Main">
+    <a href="#chart">Chart</a><a href="#legend">Legend</a><a href="#directions">Sailing directions</a><a href="#tariff">Tariff</a>
+  </nav>
+  <a class="btn quiet" href="#directions">Take soundings</a>
+</header>
+
+<main>
+<section class="hero band" id="chart" aria-labelledby="title">
+  <div class="wrap frame">
+    <div class="head">
+      <div>
+        <p class="kicker sc">Chart of background jobs · soundings in jobs · danger lines in magenta</p>
+        <h1 id="title">Soundings for your background jobs.</h1>
+        <p class="dek">Leadline samples the depth of every Sidekiq, Celery and BullMQ queue every ten seconds, charts it the way a hydrographer would, and pages you when a queue gets deeper than your workers can drain.</p>
+        <div class="ctas"><a class="btn" href="#directions">Take soundings free</a><a href="#legend">Read the legend</a></div>
+      </div>
+      <div>
+        <div class="queues" role="group" aria-label="Queue shown on the chart">
+          <button type="button" data-q="default" aria-pressed="true">default</button><button type="button" data-q="mailers" aria-pressed="false">mailers</button><button type="button" data-q="exports" aria-pressed="false">exports</button>
+        </div>
+        <dl class="readout">
+          <div><dt>Time</dt><dd id="r-time" class="num">--:--</dd></div>
+          <div><dt>Depth</dt><dd id="r-depth" class="num">0 jobs</dd></div>
+          <div class="wide"><dt>Current</dt><dd id="r-rate" class="num">0 jobs/min</dd></div>
+          <div class="wide"><dt>Water</dt><dd id="r-state">Safe</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="profile">
+      <svg id="chart-svg" role="img" tabindex="0" aria-label="Depth profile of the default queue over one day"></svg>
+      <figcaption>Sample data: one day of soundings at ten-minute intervals. Hover, drag or use the arrow keys on the chart to take a sounding.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="legend band" id="legend" aria-labelledby="legend-title">
+  <div class="wrap">
+    <div class="legend-intro">
+      <h2 id="legend-title">Legend</h2>
+      <p>Every symbol on a nautical chart has meant one thing for a century. Leadline borrows seven of them, and each one is a feature.</p>
+    </div>
+    <ul class="key">
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><text class="sym-t" x="48" y="34" text-anchor="middle">342</text></svg><b>Sounding</b><p>A depth sample: the number of jobs waiting in one queue. Taken every ten seconds for every queue you name.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><path class="sym" stroke-dasharray="2 3" d="M8 36C24 20 40 44 56 30S82 20 90 26"/><text class="sym-t" x="58" y="22" font-size="12">250</text></svg><b>Depth contour</b><p>Your normal depth for this hour of the week, drawn from seven days of soundings, so the Monday-morning rush never pages anyone.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><path class="sym" d="M12 36 76 22M76 22l-11-1M76 22l-8 8"/><text class="sym-t" x="20" y="22" font-size="12">31/min</text></svg><b>Current</b><p>Drain rate, in jobs per minute leaving the queue. When the current reverses, the queue is filling faster than your workers can empty it.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><path class="sym-a" stroke-dasharray="9 5" d="M8 28h80"/></svg><b>Danger line</b><p>The depth you set for each queue. Cross it and Leadline pages on-call by SMS, Slack or webhook, with this chart attached.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><circle class="sym" cx="34" cy="40" r="3"/><path class="sym-fill" d="M34 40C46 28 62 18 76 12 70 24 54 34 34 40Z"/></svg><b>Light</b><p>A worker's heartbeat. Each worker flashes every thirty seconds; a light that goes dark is a dead worker, marked where it went out.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><path class="mooring" d="M48 22v26"/><path class="sym-fill" d="M42 22l3-14h7l2 14z"/><path class="sym" d="M36 22h24"/></svg><b>Buoy</b><p>A stuck job, running longer than its timeout. The buoy floats over the spot where it sank, with its arguments and the worker holding it.</p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true"><ellipse class="sym" stroke-dasharray="1.5 3" cx="48" cy="28" rx="34" ry="17"/><path class="sym" d="M28 28h40M38 20v16M48 20v16M58 20v16"/></svg><b>Wreck</b><p>A failed job, with its exception, its retry count and the deploy it arrived with.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dirs band" id="directions" aria-labelledby="dirs-title">
+  <div class="wrap">
+    <div class="side">
+      <h2 id="dirs-title">Sailing directions</h2>
+      <p>One package per runtime. No agent, no sidecar, no dashboard to assemble. The chart draws itself from the first sounding.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Install the line</h3>
+        <p>Python, Ruby and Node are supported.</p>
+        <div class="code"><button type="button" data-copy>Copy</button><pre><code>pip install leadline      <span class="c"># or: gem install leadline · npm i leadline</span></code></pre></div>
+      </li>
+      <li>
+        <h3>Name your queues and their danger lines</h3>
+        <p>Depth is measured in jobs. Set the danger line where your workers can no longer catch up.</p>
+        <div class="code"><button type="button" data-copy>Copy</button><pre><code><span class="c"># settings.py</span>
+LEADLINE = {
+    "token": "ll_live_…",
+    "queues": {"default": 800, "mailers": 400, "exports": 250},
+    "page": ["sms:+1-555-0134", "slack:#on-call"],
+}</code></pre></div>
+      </li>
+      <li>
+        <h3>Watch the first soundings arrive</h3>
+        <p>Ten seconds after deploy the first numbers appear on the chart. The depth contours fill in over the first week as Leadline learns what normal looks like for each hour.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tariff band" id="tariff" aria-labelledby="tariff-title">
+  <div class="wrap">
+    <div>
+      <h2 id="tariff-title">Tariff</h2>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">Vessel</th><th scope="col">Queues</th><th scope="col">Log kept</th><th scope="col">Pages by</th><th scope="col" class="price">Per month</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dinghy</th><td data-l="Queues">3</td><td data-l="Log kept">24 hours</td><td data-l="Pages by">Email</td><td class="price">Free</td></tr>
+          <tr><th scope="row">Schooner</th><td data-l="Queues">25</td><td data-l="Log kept">30 days</td><td data-l="Pages by">Email, Slack, SMS</td><td class="price">$19</td></tr>
+          <tr><th scope="row">Fleet</th><td data-l="Queues">Unlimited</td><td data-l="Log kept">13 months</td><td data-l="Pages by">All, plus webhooks</td><td class="price">$89</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Sample pricing for this demonstration.</p>
+      <div class="ctas"><a class="btn" href="#directions">Take soundings free</a><a href="#legend">What each symbol does</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="margin band">
+  <div class="wrap">
+    <div>
+      <div class="scale" aria-hidden="true"><div class="bar"></div><div class="labels"><span>0</span><span>250</span><span>500</span><span>750</span><span>1,000 jobs</span></div></div>
+      <p style="margin-top:18px">Leadline chart No. 4 · soundings in jobs · corrected to <time id="corrected"></time></p>
+      <p class="fine">Set in Newsreader and Archivo. Symbols after INT 1, the international catalogue of chart symbols.</p>
+    </div>
+    <div>
+      <nav aria-label="Footer"><a href="#chart">Chart</a><a href="#legend">Legend</a><a href="#directions">Sailing directions</a><a href="#tariff">Tariff</a></nav>
+      <p class="fine">Leadline is a fictional product, made to demonstrate the Art Director toolkit.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('chart-svg');
+  const out = { time: document.getElementById('r-time'), depth: document.getElementById('r-depth'), rate: document.getElementById('r-rate'), state: document.getElementById('r-state') };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sample data: deterministic, so the chart is the same on every load.
+  function series(seed, base, spike) {
+    let a = seed * 2654435761;
+    const rnd = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pts = []; let v = base * 0.3;
+    for (let i = 0; i < 144; i++) {
+      const day = base * (0.55 + 0.45 * Math.sin((i / 144) * 2 * Math.PI - 1.6));
+      v += (day - v) * 0.25 + (rnd() - 0.5) * base * 0.3;
+      let s = v;
+      if (spike) { const d = (i - spike.at) / spike.w; s += spike.h * Math.exp(-(d ** 2)); }
+      pts.push(Math.max(3, Math.round(s)));
+    }
+    return pts;
+  }
+  const Q = {
+    default: { danger: 800, data: series(7, 260, { at: 86, w: 5, h: 760 }) },
+    mailers: { danger: 400, data: series(3, 110, null) },
+    exports: { danger: 250, data: series(11, 45, { at: 118, w: 4, h: 250 }) },
+  };
+  let cur = 'default', idx = null, geo = null;
+
+  const hhmm = (i) => `${String(Math.floor((i * 10) / 60)).padStart(2, '0')}:${String((i * 10) % 60).padStart(2, '0')}`;
+  const niceMax = (v) => { const p = 10 ** Math.floor(Math.log10(v)), m = v / p; return [1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((k) => m <= k) * p; };
+  const argmax = (d) => d.reduce((b, v, i) => (v > d[b] ? i : b), 0);
+  const fmt = new Intl.NumberFormat('en');
+
+  function draw() {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const { data, danger } = Q[cur], n = data.length, narrow = W < 560;
+    const L = narrow ? 36 : 52, R = narrow ? 8 : 16, T = 30, B = 4;
+    const max = niceMax(Math.max(...data, danger) * 1.1);
+    const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (v / max) * (H - T - B);
+    const contours = [100, 250, 500, 1000].filter((c) => c < max * 0.95);
+    let s = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>`;
+    s += `<rect class="shoal" x="${L}" y="${T}" width="${W - L - R}" height="${y(contours[0]) - T}"/>`;
+    if (contours[1]) s += `<rect class="shoal2" x="${L}" y="${y(contours[0])}" width="${W - L - R}" height="${y(contours[1]) - y(contours[0])}"/>`;
+    for (const c of contours) s += `<line class="iso" x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}"/><text class="depth-label" x="${L - 8}" y="${y(c) + 4}" text-anchor="end">${c}</text>`;
+    s += `<line class="surface" x1="${L}" x2="${W - R}" y1="${T}" y2="${T}"/>`;
+    for (let i = 0; i < n; i += 6) {
+      const major = i % 18 === 0;
+      s += `<line class="tick" x1="${x(i)}" x2="${x(i)}" y1="${T - (major ? 8 : 4)}" y2="${T}"/>`;
+      if (major && (!narrow || i % 36 === 0)) s += `<text class="time-label" x="${x(i)}" y="${T - 13}" text-anchor="middle">${hhmm(i)}</text>`;
+    }
+    const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    const area = `${line}L${x(n - 1)},${H}L${x(0)},${H}Z`;
+    s += `<path class="bed" d="${area}"/><path d="${area}" fill="url(#hatch)"/><path class="bed-line" d="${line}"/>`;
+    const step = narrow ? 16 : 8;
+    for (let i = 4; i < n - 1; i += step) {
+      if (Math.abs(data[i + 1] - data[i - 1]) > max * 0.05) continue; // no labels on steep slopes, where they would collide with the bed line
+      s += `<text class="sounding" x="${x(i)}" y="${y(data[i]) - 8}" text-anchor="middle">${data[i]}</text>`;
+    }
+    s += `<line class="danger" x1="${L}" x2="${W - R}" y1="${y(danger)}" y2="${y(danger)}"/><text class="danger-label" x="${W - R - 6}" y="${y(danger) + 20}" text-anchor="end">Danger line · ${danger}</text>`;
+    // a buoy at the surface above the deepest point of each stretch past the danger line, moored to the bottom
+    const segs = []; let seg = null;
+    data.forEach((v, i) => { if (v > danger) { if (!seg || v > seg.v) seg = { i, v, open: true }; } else if (seg) { segs.push(seg); seg = null; } });
+    if (seg) segs.push(seg);
+    for (const g of segs) {
+      const bx = x(g.i);
+      s += `<line class="mooring" x1="${bx}" x2="${bx}" y1="${T}" y2="${y(g.v)}"/><path class="buoy" d="M${bx - 5},${T} l2.5,-13 h5 l2.5,13 z"/>`;
+    }
+    s += `<g class="lead" id="lead"><g class="x"><line class="lead-line" x1="0" x2="0" y1="${T}" y2="${H}" pathLength="${H - T}"/><path class="weight" d="M-5,-1 h10 l-2,13 h-6 z"/></g></g>`;
+    svg.innerHTML = s;
+    geo = { x, y, T, H, n, L, R, W };
+    svg.setAttribute('aria-label', `Depth profile of the ${cur} queue over one day. Deepest sounding ${fmt.format(Math.max(...data))} jobs at ${hhmm(argmax(data))}; danger line at ${danger}.`);
+    place(idx ?? argmax(data), false);
+  }
+
+  function place(i, drop) {
+    if (!geo) return;
+    const { data, danger } = Q[cur];
+    idx = Math.max(0, Math.min(geo.n - 1, i));
+    const v = data[idx], depthPx = geo.y(v) - geo.T;
+    const lead = svg.querySelector('#lead'), gx = lead.querySelector('.x'), ln = lead.querySelector('.lead-line'), wt = lead.querySelector('.weight');
+    if (drop && !still) {
+      gx.style.transition = 'none';
+      gx.style.transform = `translateX(${geo.x(idx)}px)`;
+      lead.classList.remove('drop');
+      ln.style.strokeDasharray = `0 ${geo.H}`; wt.style.transform = `translateY(${geo.T}px)`;
+      lead.getBoundingClientRect();
+      gx.style.transition = '';
+      lead.classList.add('drop');
+    } else {
+      lead.classList.remove('drop');
+      gx.style.transform = `translateX(${geo.x(idx)}px)`;
+    }
+    ln.style.strokeDasharray = `${depthPx} ${geo.H}`;
+    wt.style.transform = `translateY(${geo.y(v)}px)`;
+    const prev = data[Math.max(0, idx - 1)], perMin = (v - prev) / 10;
+    out.time.textContent = hhmm(idx);
+    out.depth.textContent = `${fmt.format(v)} jobs`;
+    out.rate.textContent = idx === 0 ? 'slack water' : perMin > 0 ? `filling, +${perMin.toFixed(1)} jobs/min` : `draining, ${Math.abs(perMin).toFixed(1)} jobs/min`;
+    const over = v > danger;
+    out.state.textContent = over ? `Past the danger line by ${fmt.format(v - danger)}. On-call paged.` : `Safe, ${fmt.format(danger - v)} jobs above the danger line`;
+    out.state.classList.toggle('over', over);
+  }
+
+  const pick = (e) => {
+    if (!geo) return;
+    const r = svg.getBoundingClientRect(), px = e.clientX - r.left;
+    place(Math.round(((px - geo.L) / (geo.W - geo.L - geo.R)) * (geo.n - 1)), false);
+  };
+  svg.addEventListener('pointermove', pick);
+  svg.addEventListener('pointerdown', pick);
+  svg.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -1, ArrowRight: 1, PageDown: -6, PageUp: 6 }[e.key];
+    if (k !== undefined) { e.preventDefault(); place(idx + k * (e.shiftKey ? 6 : 1), false); }
+    if (e.key === 'Home') { e.preventDefault(); place(0, false); }
+    if (e.key === 'End') { e.preventDefault(); place(geo.n - 1, false); }
+  });
+
+  for (const b of document.querySelectorAll('[data-q]')) {
+    b.addEventListener('click', () => {
+      cur = b.dataset.q; idx = null;
+      for (const o of document.querySelectorAll('[data-q]')) o.setAttribute('aria-pressed', String(o === b));
+      draw(); place(argmax(Q[cur].data), true);
+    });
+  }
+
+  const ro = new ResizeObserver(() => { if (geo && svg.clientWidth === geo.W && svg.clientHeight === geo.H) return; draw(); });
+  ro.observe(svg);
+  requestAnimationFrame(() => { draw(); place(argmax(Q[cur].data), true); });
+
+  for (const btn of document.querySelectorAll('[data-copy]')) {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement.querySelector('code').textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select to copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  }
+
+  document.getElementById('corrected').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+</script>
+</body>
+</html>

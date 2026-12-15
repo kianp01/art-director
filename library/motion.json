@@ -1,0 +1,56 @@
+[
+  {
+    "id": "still",
+    "name": "Still",
+    "feel": "Archival, literary, Swiss. Almost nothing moves; when it does, it is a state change, not a show.",
+    "durations": "120-180ms for hover and focus; no entrance animations.",
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "do": ["underline and colour transitions", "instant layout changes", "one subtle transition on route change"],
+    "dont": ["scroll-triggered fades", "parallax"]
+  },
+  {
+    "id": "glide",
+    "name": "Glide",
+    "feel": "Luxury, editorial. Long, decelerating, confident movements, as if on rails.",
+    "durations": "600-1200ms for reveals; 300ms for hovers.",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "do": ["clip-path wipes on images", "slow crossfades", "line-by-line headline reveal with 80ms stagger", "logo shrink into nav on scroll"],
+    "dont": ["bouncy springs", "everything animating at once"]
+  },
+  {
+    "id": "snap",
+    "name": "Snap",
+    "feel": "Brutal, terminal, desktop-OS. Mechanical, instant and honest. Cuts, not fades.",
+    "durations": "0-120ms. Prefer no transition at all.",
+    "easing": "steps(1) or linear",
+    "do": ["instant inversions on hover (swap bg and ink)", "blinking cursors", "elements that appear without tweening"],
+    "dont": ["fades", "smooth scrolling libraries"]
+  },
+  {
+    "id": "tape",
+    "name": "Tape",
+    "feel": "Analogue, print, zine. Stepped, slightly jittery, low frame rate like stop-motion.",
+    "durations": "300-600ms with steps(6-10).",
+    "easing": "steps(8, end)",
+    "do": ["stop-motion wobble on stickers (2-frame rotate)", "grain that shifts each frame", "misregistration that settles on load"],
+    "dont": ["silky 60fps ease-outs that contradict the print metaphor"]
+  },
+  {
+    "id": "spring",
+    "name": "Spring",
+    "feel": "Playful, geometric, Y2K, maximalist. Physical overshoot and settle.",
+    "durations": "350-700ms.",
+    "easing": "linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001)",
+    "do": ["overshoot on press and release", "draggable objects with inertia", "shapes that rotate into place"],
+    "dont": ["springing body text", "bouncing everything"]
+  },
+  {
+    "id": "fluid",
+    "name": "Fluid",
+    "feel": "Instruments, tools, cartography. Precise, quick and continuous; numbers tween, values interpolate.",
+    "durations": "200-400ms; continuous for live data.",
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "do": ["number tweening on readouts", "scrubbers and crosshairs that follow the pointer", "scroll-driven progress indicators"],
+    "dont": ["decorative entrance animations", "delays before content is visible"]
+  }
+]

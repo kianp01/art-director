@@ -1,0 +1,160 @@
+[
+  {
+    "id": "nautical-chart",
+    "name": "Nautical chart",
+    "source": "Hydrographic charts: white deep water, blue shallows, buff land, magenta for lights and hazards.",
+    "colors": { "bg": "#FFFFFF", "surface": "#F1E4BE", "wash": "#D3E9F4", "ink": "#121417", "muted": "#4F5B66", "line": "#86B3CC", "accent": "#B8146F" },
+    "use": "White and blue fields carry the page; buff for 'land' panels; magenta ONLY for alerts and the one thing that matters."
+  },
+  {
+    "id": "risograph",
+    "name": "Risograph two-drum",
+    "source": "Real riso ink colours: Fluorescent Pink and Medium Blue overprinting on uncoated stock.",
+    "colors": { "bg": "#F6F4EE", "surface": "#FFFFFF", "ink": "#1D1D1B", "muted": "#5C5A55", "line": "#1D1D1B", "accent": "#FF48B0", "accent2": "#0078BF" },
+    "use": "Overlap pink and blue with mix-blend-mode: multiply to get the third colour for free. Add grain. Misregister by 1-3px."
+  },
+  {
+    "id": "international-orange",
+    "name": "International orange",
+    "source": "Aerospace and safety equipment: concrete grey, black stencil, International Orange.",
+    "colors": { "bg": "#E4E3DF", "surface": "#F3F2EF", "ink": "#0D0D0D", "muted": "#55554F", "line": "#0D0D0D", "accent": "#FF4F00" },
+    "use": "Orange as full-bleed blocks or a single pointer or indicator, never as a gradient. Hairline black rules."
+  },
+  {
+    "id": "klein",
+    "name": "Klein field",
+    "source": "International Klein Blue as a monochrome painting: one colour, total commitment.",
+    "colors": { "bg": "#F5F3EE", "surface": "#FFFFFF", "ink": "#0A0A0A", "muted": "#5A5A57", "line": "#0A0A0A", "accent": "#002FA7" },
+    "use": "Entire sections flooded with IKB and white type. No secondary accent. The commitment is the design."
+  },
+  {
+    "id": "oxblood-chartreuse",
+    "name": "Oxblood & chartreuse",
+    "source": "Fashion-season clash: dried-blood red against acid yellow-green.",
+    "colors": { "bg": "#EFEDE6", "surface": "#5C1A1B", "ink": "#1A0F0F", "muted": "#6B5B58", "line": "#1A0F0F", "accent": "#5C1A1B", "accent2": "#D4FF3A" },
+    "use": "Oxblood as the dominant field (large panels, footer), chartreuse ONLY as tiny sharp hits: a dot, a selection colour, a hover."
+  },
+  {
+    "id": "forest-pink",
+    "name": "Forest & blossom",
+    "source": "Deep conifer green with a camellia pink.",
+    "colors": { "bg": "#11281C", "surface": "#183826", "ink": "#F4E9EC", "muted": "#9DB4A6", "line": "#2E5641", "accent": "#FF8FB1" },
+    "scheme": "dark",
+    "use": "A dark palette that is not navy or black. Pink for links and the single CTA; green carries everything else."
+  },
+  {
+    "id": "bauhaus",
+    "name": "Bauhaus primaries",
+    "source": "Bauhaus and Constructivist posters: red, yellow and blue on paper with black.",
+    "colors": { "bg": "#F1ECE1", "surface": "#FFFFFF", "ink": "#151515", "muted": "#5E5A52", "line": "#151515", "accent": "#D72C1A", "accent2": "#F2B705", "accent3": "#1F4E9E" },
+    "use": "Primaries as SHAPES (circles, bars, triangles) that structure the layout, not as text colours."
+  },
+  {
+    "id": "memphis",
+    "name": "Memphis",
+    "source": "1980s Memphis Group: candy colours, black squiggles, terrazzo.",
+    "colors": { "bg": "#FFF6E5", "surface": "#FFFFFF", "ink": "#111111", "muted": "#4A4A4A", "line": "#111111", "accent": "#FF5FA2", "accent2": "#00B3A6", "accent3": "#FFD23F" },
+    "use": "Flat fills, black outlines, patterned backgrounds (dots, squiggles via SVG). Never gradients."
+  },
+  {
+    "id": "receipt",
+    "name": "Thermal receipt",
+    "source": "Thermal paper, faded black print, a red second ink.",
+    "colors": { "bg": "#FAFAF7", "surface": "#FFFFFF", "ink": "#1E1E1E", "muted": "#6E6E69", "line": "#C9C9C2", "accent": "#D7263D" },
+    "use": "Monospace-heavy, dotted rules, zig-zag torn edges (CSS mask). Red only for totals, warnings and stamps."
+  },
+  {
+    "id": "teletext",
+    "name": "Teletext",
+    "source": "The 8-colour broadcast teletext palette with mosaic block graphics.",
+    "colors": { "bg": "#000000", "surface": "#0000FF", "ink": "#FFFFFF", "muted": "#00FFFF", "line": "#FFFF00", "accent": "#FFFF00", "accent2": "#FF00FF", "accent3": "#00FF00" },
+    "scheme": "dark",
+    "use": "Full-saturation flat bands of colour per row, blocky 2x3 mosaic graphics. Its strict palette is what keeps it from being the generic neon-on-black hacker page."
+  },
+  {
+    "id": "cyanotype",
+    "name": "Cyanotype",
+    "source": "Sun-printed cyanotype and blueprint: Prussian blue ground, white line.",
+    "colors": { "bg": "#123E6B", "surface": "#0E3259", "ink": "#F2F7FF", "muted": "#A9C4E4", "line": "#6E9BD1", "accent": "#FFFFFF", "accent2": "#FF7A5C" },
+    "scheme": "dark",
+    "use": "Everything is line work in white on blue. A grid of faint lines. One red-pencil correction colour, rarely."
+  },
+  {
+    "id": "herbarium",
+    "name": "Herbarium",
+    "source": "Pressed-plant specimen sheets: archival board, ink labels, botanical green.",
+    "colors": { "bg": "#EEEBE1", "surface": "#F8F6F0", "ink": "#1F2420", "muted": "#646A5F", "line": "#BDB9AB", "accent": "#2E5E4E" },
+    "use": "For things that grow. Specimen-label boxes, hairline borders, the green as large flat fields rather than small accents."
+  },
+  {
+    "id": "sun-faded",
+    "name": "Sun-faded 70s",
+    "source": "1970s packaging and posters that have sat in a shop window.",
+    "colors": { "bg": "#F2E2C0", "surface": "#FAF1DE", "ink": "#3B2314", "muted": "#7A5A40", "line": "#3B2314", "accent": "#E26D2B", "accent2": "#D9A21B", "accent3": "#6B7A2A" },
+    "use": "Stacked stripes of orange, mustard and olive (rainbow bands), brown ink instead of black. Rounded shapes."
+  },
+  {
+    "id": "swiss-red",
+    "name": "Swiss red",
+    "source": "International Typographic Style: white, black, one red.",
+    "colors": { "bg": "#FFFFFF", "surface": "#F2F2F2", "ink": "#000000", "muted": "#6B6B6B", "line": "#000000", "accent": "#E30613" },
+    "use": "Red as a big structural block or the single most important word. CAUTION: timid Swiss with a small red accent is second-order slop. Go big or pick something else."
+  },
+  {
+    "id": "pharmacy",
+    "name": "Pharmacy label",
+    "source": "Medicine packaging: clinical white, emerald, a pale pink block.",
+    "colors": { "bg": "#FFFFFF", "surface": "#FFD6E0", "ink": "#0B0B0B", "muted": "#555555", "line": "#0B0B0B", "accent": "#00A86B" },
+    "use": "Cut the page into two or three flat rectangles like a medicine box. Dosage-style data tables."
+  },
+  {
+    "id": "sumi",
+    "name": "Sumi & vermilion",
+    "source": "Japanese ink painting with a vermilion seal stamp.",
+    "colors": { "bg": "#F2EFE8", "surface": "#FAF8F3", "ink": "#1A1A18", "muted": "#6F6C64", "line": "#D8D3C7", "accent": "#D9381E" },
+    "use": "Vast empty space. Ink is the main event. Vermilion appears exactly once per screen, as the seal."
+  },
+  {
+    "id": "chrome",
+    "name": "Y2K chrome",
+    "source": "Brushed aluminium, translucent plastics, ice blue and acid lime.",
+    "colors": { "bg": "#E3E7EC", "surface": "#C8D0D9", "ink": "#0B0C10", "muted": "#4D5560", "line": "#9AA5B1", "accent": "#00C2E0", "accent2": "#B8F000" },
+    "use": "Silver built from layered linear-gradients with hard stops (metallic banding), cyan and lime as LED hits. Not purple."
+  },
+  {
+    "id": "paperback",
+    "name": "Paperback orange",
+    "source": "Mid-century paperback covers: one bold flat colour, a white band, black type.",
+    "colors": { "bg": "#F2803F", "surface": "#FFFFFF", "ink": "#111111", "muted": "#2E1F15", "line": "#111111", "accent": "#111111" },
+    "use": "The orange IS the page. White horizontal bands hold text. A strict tri-band layout."
+  },
+  {
+    "id": "ballpoint",
+    "name": "Ballpoint",
+    "source": "One blue ballpoint pen on white paper.",
+    "colors": { "bg": "#FBFBF8", "surface": "#FFFFFF", "ink": "#1B2FD6", "muted": "#5865D9", "line": "#1B2FD6", "accent": "#1B2FD6" },
+    "use": "Single-ink design: every element, including images (duotone), in the same blue. Hand-drawn SVG underlines and circles."
+  },
+  {
+    "id": "deco-jade",
+    "name": "Deco jade",
+    "source": "Art-deco lobbies: jade marble, ivory and gold leaf.",
+    "colors": { "bg": "#0E3B36", "surface": "#134A44", "ink": "#F2E8D5", "muted": "#A9BFB5", "line": "#C9A64A", "accent": "#D4AF37" },
+    "scheme": "dark",
+    "use": "Gold for line ornament and rules only, never for paragraphs. Symmetry. Stepped borders."
+  },
+  {
+    "id": "instrument",
+    "name": "Instrument panel",
+    "source": "Anodised aluminium test equipment with an orange pointer.",
+    "colors": { "bg": "#E9EAEC", "surface": "#F7F7F8", "ink": "#0A0A0A", "muted": "#5F6368", "line": "#B9BCC1", "accent": "#FF4F00" },
+    "use": "Orange only for the live value or pointer. Everything else is ticks, scales and black numerals."
+  },
+  {
+    "id": "topo",
+    "name": "Topographic",
+    "source": "Survey maps: contour brown, water blue, woodland green, black grid.",
+    "colors": { "bg": "#F7F4EA", "surface": "#E3EFD3", "ink": "#1A1A1A", "muted": "#6A6255", "line": "#B5763A", "accent": "#2F7FB8", "accent2": "#B5763A" },
+    "use": "Contour lines (brown, 1px) as texture, blue for water and links, green tint for panels. Grid ticks at the edges."
+  }
+]
