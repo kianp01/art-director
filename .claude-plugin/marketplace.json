@@ -1,0 +1,15 @@
+{
+  "name": "art-director",
+  "description": "Art Director: art direction for AI-built websites",
+  "owner": {
+    "name": "Art Director Pro"
+  },
+  "plugins": [
+    {
+      "name": "art-director",
+      "source": "./",
+      "description": "Art direction for AI-built websites: a concept, type, palette and signature move before code, then a slop scan and a scored critique.",
+      "category": "design"
+    }
+  ]
+}

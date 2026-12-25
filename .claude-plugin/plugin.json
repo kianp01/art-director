@@ -1,0 +1,13 @@
+{
+  "name": "art-director",
+  "version": "1.0.0",
+  "description": "Art direction for AI-built websites. Makes the model commit to a concept, type, palette and one signature move before it writes code, then scans the result for AI tells and scores it.",
+  "author": {
+    "name": "Art Director Pro",
+    "url": "https://github.com/kianp01"
+  },
+  "homepage": "https://art-director-woad.vercel.app",
+  "repository": "https://github.com/kianp01/art-director",
+  "license": "MIT",
+  "keywords": ["web-design", "design", "frontend", "landing-page", "typography", "tailwind", "shadcn", "ai-slop"]
+}
