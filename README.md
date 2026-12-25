@@ -13,6 +13,14 @@ Art Director makes the model decide. It forces a concept and a committed art dir
 
 Open `examples/leadline-after.html` in a browser and hover over the chart.
 
+## Made with it
+
+| [![Heavy Crust: score the dough, then bake it](assets/pro/heavy-crust.gif)](https://heavy-crust-kit.netlify.app) | [![Clocked: punch the card at the time clock](assets/pro/clocked.gif)](https://clocked-kit.netlify.app) |
+|---|---|
+| **[Heavy Crust](https://heavy-crust-kit.netlify.app)**: a bakery, designed as its printed bread bag. Score the dough, then bake it. | **[Clocked](https://clocked-kit.netlify.app)**: a cron monitor, designed as a factory time clock. Late jobs print in red. |
+
+Both are sample businesses, and both are kits in **[Art Director Pro](https://kianpipalia.gumroad.com/l/art-director-pro?utm_source=github&utm_medium=readme)**, the paid pack, now in early access: each finished site with its full brief, a paste-in prompt for Lovable, v0 and Bolt, and Tailwind and shadcn themes. Everything in this repo stays free and MIT-licensed.
+
 The toolkit's homepage, **[art-director-woad.vercel.app](https://art-director-woad.vercel.app)**, was made with the skill. Its source is in `site/`. Its numbers, palettes and scanner printout are generated from the toolkit by `npm run site`.
 
 ---
@@ -37,6 +45,7 @@ scripts/
   roll.mjs               seeded constraint roller that breaks the model's habits
   build.mjs              validates the library, regenerates docs and integrations
 mcp/server.mjs           MCP server: 7 tools, 2 prompts, 14 resources, zero dependencies
+.claude-plugin/          plugin and marketplace manifests, so Claude Code can install it with /plugin
 integrations/            Cursor, Windsurf, Copilot, AGENTS.md and CLAUDE.md versions (generated)
 examples/                the before/after pair, with the brief
 site/                    the toolkit's homepage, built with its own loop (npm run site regenerates its data)
@@ -47,7 +56,14 @@ No dependencies. Node 18+ for the scripts and server; the docs work anywhere.
 
 ## Plug it in
 
-Get the files first, then run any of these from inside the folder:
+In Claude Code you don't need to clone anything. Run these two commands, and it loads automatically on web-design tasks:
+
+```
+/plugin marketplace add kianp01/art-director
+/plugin install art-director@art-director
+```
+
+For everything else, get the files first, then run any of these from inside the folder:
 
 ```bash
 git clone https://github.com/kianp01/art-director
@@ -56,7 +72,7 @@ cd art-director
 
 | Where | How |
 |---|---|
-| **Claude Code** (skill) | `./install.sh claude-code`. It loads automatically on web-design tasks. |
+| **Claude Code** (skill, from a clone) | `./install.sh claude-code` |
 | **Claude Code** (MCP) | `./install.sh claude-code-mcp` |
 | **claude.ai / Claude Desktop** (skill) | `./install.sh zip`, then upload `art-director-skill.zip` in Settings → Capabilities → Skills |
 | **Claude Desktop, Cursor, Windsurf, VS Code** (MCP) | `./install.sh mcp-config` prints the JSON to paste |
